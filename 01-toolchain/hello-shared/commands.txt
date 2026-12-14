@@ -1,0 +1,10 @@
+sudo apt install -y gcc-aarch64-linux-gnu binutils-aarch64-linux-gnu make file
+export CROSS_COMPILE=aarch64-linux-gnu-
+cd 01-toolchain/hello-shared
+make clean
+make
+file hello libmessage.so
+aarch64-linux-gnu-readelf -d hello
+aarch64-linux-gnu-readelf --dyn-syms hello
+aarch64-linux-gnu-readelf -d libmessage.so
+aarch64-linux-gnu-readelf --dyn-syms libmessage.so
